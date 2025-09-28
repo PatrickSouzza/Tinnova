@@ -1,0 +1,98 @@
+<h2>Veículos cadastrados</h2>
+
+<div style="margin-bottom: 1rem;">
+  <button (click)="loadAll()">Atualizar lista</button>
+  <button (click)="loadAvailable()">Disponíveis</button>
+  <button (click)="loadLastWeek()">Última semana</button>
+</div>
+
+<div style="margin-bottom: 1rem;">
+  <label>Contagem por marca:</label>
+  <select #marcaDropdown (change)="loadByBrand(marcaDropdown.value)">
+    <option *ngFor="let marca of marcas" [value]="marca">{{marca}}</option>
+  </select>
+</div>
+
+<div *ngIf="brandCount" style="margin-bottom: 1rem;">
+  Marca: {{brandCount.marca}}, Total: {{brandCount.total}}
+</div>
+
+<div style="margin-bottom: 1rem; gap: 1rem;">
+  <label>Filtrar por marca, ano e cor:</label>
+  <select #filtroMarca>
+    <option *ngFor="let marca of marcas" [value]="marca">{{marca}}</option>
+  </select>
+  <input #filtroAno type="number" placeholder="Ano">
+  <select #corSelect>
+    <option *ngFor="let cor of cores" [value]="cor">{{cor}}</option>
+  </select>
+  <button (click)="filterByAttributes(filtroMarca.value, filtroAno.value, corSelect.value)">Filtrar</button>
+
+  <div *ngIf="filterError" class="error-message">
+    {{filterError}}
+  </div>
+</div>
+
+<table class="table-container">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Veículo</th>
+      <th>Marca</th>
+      <th>Cor</th>
+      <th>Ano</th>
+      <th>Descrição</th>
+      <th>Vendido</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let v of veiculos" class="veiculos-table">
+      <td>{{v.id}}</td>
+      <td>{{v.veiculo}}</td>
+      <td>{{v.marca}}</td>
+      <td>{{v.cor}}</td>
+      <td>{{v.ano}}</td>
+      <td>{{v.descricao}}</td>
+      <td>{{v.vendido}}</td>
+      <td>
+        <button (click)="editVeiculo(v)">Editar</button>
+        <button (click)="deleteVeiculo(v.id!)">Excluir</button>
+        <button (click)="patchVendido(v.id!, !v.vendido)">
+          {{ v.vendido ? 'Marcar como disponível' : 'Marcar como vendido' }}
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+<h2>Cadastro / Atualização de Veículo</h2>
+
+<form (ngSubmit)="onSubmit()">
+  <label>Veículo:</label>
+  <input type="text" [(ngModel)]="currentVeiculo.veiculo" name="veiculo" required>
+
+  <label>Marca:</label>
+  <select [(ngModel)]="currentVeiculo.marca" name="marca" required>
+    <option *ngFor="let marca of marcas" [value]="marca">{{marca}}</option>
+  </select>
+
+  <label>Cor:</label>
+  <select [(ngModel)]="currentVeiculo.cor" name="cor" required>
+    <option *ngFor="let cor of cores" [value]="cor">{{cor}}</option>
+  </select>
+
+  <label>Ano:</label>
+  <input type="number" [(ngModel)]="currentVeiculo.ano" name="ano" required>
+
+  <label>Descrição:</label>
+  <input type="text" [(ngModel)]="currentVeiculo.descricao" name="descricao">
+
+  <label>Vendido:</label>
+  <input type="checkbox" [(ngModel)]="currentVeiculo.vendido" name="vendido">
+
+  <button type="submit">{{currentVeiculo.id ? 'Atualizar' : 'Cadastrar'}}</button>
+  <button type="button" (click)="resetForm()">Limpar</button>
+</form>
+
+<div *ngIf="formMessage" class="form-message">{{formMessage}}</div>
