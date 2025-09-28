@@ -13,7 +13,7 @@
 ```bash
 git clone
 
-cd tinnovaTeste
+cd .\Tinnova-main\tinnovaTeste\
 ```
 
 ### Subir todos os serviços em background
